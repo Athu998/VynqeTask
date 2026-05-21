@@ -28,7 +28,7 @@ import FilterBar from './components/FilterBar'
 import WorkflowCard from './components/WorkflowCard'
 import DetailPanel from './components/DetailPanel'
 import ActivityFeed from './components/ActivityFeed'
-
+import ActionBar from './components/ActionBar'
 // TODO: T-08
 // import ActionBar from './components/ActionBar'
 
@@ -135,10 +135,39 @@ if (error) {
 }
 
   function handleSummarise() {
-    // T-09: Mock AI summary. Wire this up.
-    // Candidate can use the Anthropic API, a mocked response, or anything creative.
-    alert('T-09: Build the AI summary here.')
-  }
+  const active =
+    workflows.filter(w => w.status === 'active').length
+
+  const blocked =
+    workflows.filter(w => w.status === 'blocked').length
+
+  const review =
+    workflows.filter(w => w.status === 'review').length
+
+  const completed =
+    workflows.filter(w => w.status === 'completed').length
+
+  const highPriority =
+    workflows.filter(w => w.priority === 1).length
+
+  const total = workflows.length
+
+  const summary = `
+Workflow Summary
+
+• Total workflows: ${total}
+• ${active} active workflows
+• ${blocked} blocked workflows
+• ${review} workflows under review
+• ${completed} completed workflows
+
+• ${highPriority} high-priority workflows need attention.
+
+Overall system health looks stable today.
+`
+
+  alert(summary)
+}
 
   return (
     <div className="app-shell">
@@ -241,7 +270,7 @@ if (error) {
       </div>
 
       {/* TODO: T-08 */}
-      {/* <ActionBar workflow={selectedWorkflow} /> */}
+      <ActionBar workflow={selectedWorkflow} />
     </div>
   )
 }

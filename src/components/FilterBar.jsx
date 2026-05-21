@@ -59,12 +59,12 @@ export default function FilterBar({
   value={searchQuery}          
   onChange={e => onSearchChange(e.target.value)}
 />
-</div>
+
         {/* T-09: Summarise button — wire to onSummarise */}
         <button className="btn-summarise" onClick={onSummarise}>
           Summarise today
         </button>
-      
+      </div>
     </div>
   )
 }
