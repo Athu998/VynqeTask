@@ -8,65 +8,68 @@ We read this before we look at your code. Be direct. Don't oversell. We're looki
 
 ## What I built
 
-<!-- What did you actually complete?
-Be specific. Not "did some UI work."
-Example: "Fixed T-01 through T-04. Built detail panel (T-05) and activity feed (T-06).
-Didn't get to T-07 component extraction or T-08."
--->
+Completed T-01 through T-06, T-08, and partially T-09.
+
+Fixed responsive layout issues and card overflow on smaller screens.
+Replaced hardcoded workflow cards with real data.json workflows.
+Fixed crashes caused by null assignees, invalid tags, and inconsistent progress values.
+Implemented working filters and search functionality.
+Added loading and error handling in useWorkflows.js and App.jsx.
+Built the detail panel with workflow metadata, notes, progress bar, and history timeline.
+Implemented the activity feed with duplicate filtering, anonymous user handling, and timestamp sorting.
+Added a lightweight ActionBar using suggested_actions to improve workflow usability.
+Wired the summary button with a mocked interaction placeholder.
 
 ## What I skipped and why
 
-<!-- What didn't you get to?
-Was it time? Complexity? Did you consciously deprioritise something less important?
-Be honest about the tradeoff. "Skipped T-08 because T-05 took longer than expected
-and I prioritised shipping a working T-01-T-06 over a half-built feature" is way better
-than silence.
--->
+Did not fully complete T-07 reusable StatusBadge extraction.
+
+The existing inline status rendering was already working correctly, so I prioritised fixing broken functionality, crash handling, and incomplete features first. Given the time limit, I chose to ship a stable working application instead of partially refactoring all status rendering logic across the project.
+
+T-09 AI summary is currently mocked and not connected to a real AI service because I prioritised core dashboard functionality and data handling first.
 
 ## Most difficult bug to find
 
-<!-- Which one took longest? What made it hard?
-Null pointer in WorkflowCard? Filter callbacks never firing? The activity log
-edge cases? Status casing?
-Understanding why something was hard tells us a lot about how you debug.
--->
+The most difficult issue was handling inconsistent backend data safely across multiple components.
+
+Some workflows had:
+
+assignee: null
+tags: {}
+progress values like "72" or "N/A"
+Unix timestamps mixed with ISO timestamps
+
+These issues caused crashes or invalid UI rendering in multiple places, especially inside WorkflowCard, DetailPanel, and ActivityFeed.
+
+The filter issue also took some debugging because the UI visually updated locally while the parent state in App.jsx never changed due to missing callback propagation.
 
 ## Data quality issues I discovered
+Status casing inconsistencies (active, ACTIVE, In Progress, COMPLETED)
+Progress values as strings, negative numbers, and "N/A"
+Orphaned activity entries referencing workflows that do not exist (wf_999, wf_888, wf_777)
+Duplicate activity log entries (act_022, act_023)
+Empty workflow titles and client names
+Assignee sometimes returned as array instead of object
+tags sometimes returned as object {} instead of array []
+Mixed timestamp formats (ISO + Unix epoch)
+Inverted timestamps where updated_at was earlier than created_at
 
-<!-- Beyond the task list. Optional but signals a lot.
-Did you notice the timestamp anomalies? The casing inconsistencies?
-The orphaned activity entries? The duplicate rows?
-You don't have to fix them — just tell us what you saw.
-
-Examples:
-- "Found 3 orphaned activity log entries (wf_999, wf_888, wf_777 don't exist)"
-- "Status casing is mixed (ACTIVE, active, In Progress)"
-- "Progress field is sometimes a string (wf_013 has '72'), sometimes a number"
--->
+I handled the cases that directly affected rendering and application stability.
 
 ## AI tools I used and how
 
-<!-- Cursor? Claude? GPT? For what specifically?
-Be honest. We're interested in how you used it, not whether you used it.
+Used ChatGPT mainly for:
 
-Good answers:
-- "Used Claude to scaffold the DetailPanel component, then rewrote the data handling"
-- "Used GPT to understand Unix epoch timestamp conversion, then implemented it myself"
-- "Didn't use any AI tools"
-
-Bad answer:
-- "Used AI for everything" with no detail.
--->
+validating safer React rendering patterns
+checking edge-case handling approaches
+reviewing timestamp parsing logic
+improving component structure and state handling
 
 ## What I'd do differently with more time
-
-<!-- One or two specific things. Not "write more tests" or "refactor."
-Be real.
-
-Examples:
-- "Extract the status badge properly instead of copy-pasting. T-07 felt rushed."
-- "Spend more time on T-08 — the product thinking part. I'd explore the suggested_actions
-  more and maybe build a quick action panel."
-- "Handle the timestamp parsing more robustly — currently a bit hacky."
-- "Investigate why the filter is still slow even after fixing the callback issue."
--->
+With more time I would:
+- fully complete the T-07 status refactor
+- replace alert-based summaries with a richer UI
+- add responsive/mobile optimization
+- add unit tests
+- improve accessibility and keyboard navigation
+- add persistence/API integration for workflow actions
